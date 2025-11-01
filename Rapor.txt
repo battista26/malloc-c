@@ -1,0 +1,59 @@
+Made by: Ahmet Oytun Kurtuldu - 22120205009, Ali İhsan Cengiz - 22120205021, Eren Tanyaş - 22120205011
+
+Example code block below: 
+(3 different printheap() and printf() functions are merely for the purpose of testing)
+```
+int main(){
+    setstrategy(WORST_FIT);
+
+    void *p = mymalloc(100);
+    void *p1 = mymalloc(50);
+    void *p2 = mymalloc(80);
+    void *p3 = mymalloc(70);
+    void *p4 = mymalloc(60);
+
+    printheap();
+
+    printf("After freeing\n");
+
+    myfree(p);
+    myfree(p2);
+
+    printheap();
+
+    printf("After malloc\n");
+
+    mymalloc(30); 
+
+    printheap();
+
+    myfree(p4);
+
+    mymalloc(40);
+
+    printf("After bomba\n");
+
+    printheap();
+
+    return 0;
+}
+}
+```
+When using strategy: FIRST_FIT
+ External fragmentation example: 224 bytes (64 + 160 non-sequential blocks) 
+ Even though there are 928 bytes of total free memory available.
+
+When using strategy: BEST_FIT
+ External fragmentation example: 32 bytes
+ Even though there are 928 bytes of total free memory available.
+
+When using strategy: NEXT_FIT
+ External fragmentation example: 224 bytes (64 + 160 non-sequential blocks)
+ Even though there are 928 bytes of total free memory available.
+
+When using strategy: WORST_FIT
+ External fragmentation example: 512 bytes (224 + 160 + 128 non-sequential blocks)
+ Even though there are 832 bytes of free memory available
+
+In conclusion, in terms of the amount of space that is not unavailable due to external fragmentation,
+BEST_FIT seems like the proper strategy to use. (lesser fragmentation)
